@@ -61,7 +61,9 @@ def search_catalog(
     if include_price is None:
         include_price = os.getenv("CATALOG_SHOW_PRICE", "false").lower() == "true"
 
-    with sqlite3.connect(DB_PATH) as conn:
+    db_uri = f"{DB_PATH.resolve().as_uri()}?mode=ro"
+
+    with sqlite3.connect(db_uri, uri=True) as conn:
         conn.row_factory = sqlite3.Row
 
         # SKU and barcode exact lookup first (barcode is not unique).
