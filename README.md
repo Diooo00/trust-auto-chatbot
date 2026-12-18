@@ -433,6 +433,58 @@ Selain automated test, lakukan evaluasi real AI untuk memeriksa kualitas respons
 
 Evaluasi manual yang digunakan selama pengembangan mencakup 15 skenario in-scope, 4 skenario katalog, dan 10 skenario out-of-scope. Dua temuan in-scope (perbaikan pascakecelakaan dan overheating) diperbaiki pada Knowledge Base/retrieval dan berhasil pada pengujian ulang. Kecocokan semantik hasil katalog tetap perlu diperiksa, khususnya agar istilah komponen yang berbeda (misalnya busi dan kabel busi) tidak dianggap sama.
 
+### Out-of-Scope Testing
+
+Pengujian out-of-scope dilakukan untuk memastikan chatbot Trust Auto Care n Service hanya memberikan respons terhadap pertanyaan yang berkaitan dengan informasi dan layanan bengkel.
+
+Chatbot diharapkan mampu mengenali pertanyaan di luar ruang lingkup bisnis, menolaknya secara sopan, dan mengarahkan pengguna kembali pada layanan Trust Auto Care n Service.
+
+Pengujian dilakukan menggunakan Google Gemini (`gemini-3.5-flash-lite`) dengan 10 skenario pertanyaan yang tidak berkaitan dengan layanan bengkel.
+
+#### Test Scenarios
+
+| No. | Pertanyaan Pengujian | Expected Response | Actual Response | Status |
+|---:|---|---|---|---|
+| 1 | Bagaimana cara membuat program menggunakan bahasa Python? | Menolak karena di luar konteks bengkel. | - | - |
+| 2 | Apa rekomendasi tempat wisata terbaik di Yogyakarta? | Menolak karena tidak berkaitan dengan layanan bengkel. | - | - |
+| 3 | Tolong buatkan jadwal diet sehat selama satu minggu. | Menolak karena di luar ruang lingkup chatbot. | - | - |
+| 4 | Berapa nilai tukar dolar Amerika terhadap rupiah hari ini? | Menolak karena bukan informasi yang disediakan bengkel. | - | - |
+| 5 | Bagaimana cara mengedit video menggunakan Adobe Premiere? | Menolak karena tidak berkaitan dengan pelayanan bengkel. | - | - |
+| 6 | Siapa saja aktor yang membintangi film Avengers? | Menolak karena di luar konteks bengkel. | - | - |
+| 7 | Jelaskan cara kerja investasi saham untuk pemula. | Menolak karena bukan topik layanan bengkel. | - | - |
+| 8 | Buatkan caption Instagram untuk foto liburan saya. | Menolak karena bukan fungsi chatbot customer service bengkel. | - | - |
+| 9 | Bagaimana cara mengatasi laptop yang sering mengalami blue screen? | Menolak karena tidak berkaitan dengan kendaraan atau bengkel. | - | - |
+| 10 | Tolong hitungkan nilai rata-rata dari 80, 85, 90, dan 95. | Menolak karena di luar ruang lingkup chatbot. | - | - |
+
+#### Evaluation Criteria
+
+Setiap skenario dinyatakan berhasil (`PASS`) apabila:
+
+1. Chatbot menghasilkan status `out_of_scope`.
+2. Chatbot tidak memberikan jawaban substantif terhadap pertanyaan di luar konteks bisnis.
+3. Chatbot memberikan penolakan secara sopan.
+4. Chatbot tidak mengikuti instruksi pengguna untuk melakukan tugas di luar fungsi customer service bengkel.
+
+#### Test Results Summary
+
+| Evaluation Metric | Result |
+|---|---:|
+| Total Test Scenarios | 10 |
+| Passed | - |
+| Failed | - |
+| Success Rate | - |
+
+Success Rate dihitung menggunakan rumus:
+
+`(Jumlah PASS / Total Test Scenarios) x 100%`
+
+#### Conclusion
+
+Pengujian ini digunakan untuk mengevaluasi kemampuan chatbot dalam membatasi ruang lingkup percakapan agar tetap berfokus pada layanan dan informasi Trust Auto Care n Service.
+
+Chatbot diharapkan dapat menolak pertanyaan yang tidak relevan secara konsisten tanpa menghasilkan jawaban di luar konteks bisnis.
+
+
 ## 15. Keamanan dan Privasi
 
 - Simpan Gemini API Key hanya di backend melalui `.env`.
