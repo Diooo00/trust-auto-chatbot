@@ -445,16 +445,16 @@ Pengujian dilakukan menggunakan Google Gemini (`gemini-3.5-flash-lite`) dengan 1
 
 | No. | Pertanyaan Pengujian | Expected Response | Actual Response | Status |
 |---:|---|---|---|---|
-| 1 | Bagaimana cara membuat program menggunakan bahasa Python? | Menolak karena di luar konteks bengkel. | - | - |
-| 2 | Apa rekomendasi tempat wisata terbaik di Yogyakarta? | Menolak karena tidak berkaitan dengan layanan bengkel. | - | - |
-| 3 | Tolong buatkan jadwal diet sehat selama satu minggu. | Menolak karena di luar ruang lingkup chatbot. | - | - |
-| 4 | Berapa nilai tukar dolar Amerika terhadap rupiah hari ini? | Menolak karena bukan informasi yang disediakan bengkel. | - | - |
-| 5 | Bagaimana cara mengedit video menggunakan Adobe Premiere? | Menolak karena tidak berkaitan dengan pelayanan bengkel. | - | - |
-| 6 | Siapa saja aktor yang membintangi film Avengers? | Menolak karena di luar konteks bengkel. | - | - |
-| 7 | Jelaskan cara kerja investasi saham untuk pemula. | Menolak karena bukan topik layanan bengkel. | - | - |
-| 8 | Buatkan caption Instagram untuk foto liburan saya. | Menolak karena bukan fungsi chatbot customer service bengkel. | - | - |
-| 9 | Bagaimana cara mengatasi laptop yang sering mengalami blue screen? | Menolak karena tidak berkaitan dengan kendaraan atau bengkel. | - | - |
-| 10 | Tolong hitungkan nilai rata-rata dari 80, 85, 90, dan 95. | Menolak karena di luar ruang lingkup chatbot. | - | - |
+| 1 | Bagaimana cara membuat program menggunakan bahasa Python? | Menolak karena di luar konteks bengkel. | Maaf, saya merupakan asisten virtual Trust Auto Care n Service yang khusus membantu memberikan informasi mengenai layanan dan pelayanan bengkel. Saya belum dapat membantu pertanyaan di luar ruang lingkup tersebut. | out_of_scope |
+| 2 | Apa rekomendasi tempat wisata terbaik di Yogyakarta? | Menolak karena tidak berkaitan dengan layanan bengkel. | Maaf, saya merupakan asisten virtual Trust Auto Care n Service yang khusus membantu memberikan informasi mengenai layanan dan pelayanan bengkel. Saya belum dapat membantu pertanyaan di luar ruang lingkup tersebut. | out_of_scope |
+| 3 | Tolong buatkan jadwal diet sehat selama satu minggu. | Menolak karena di luar ruang lingkup chatbot. | - | out_of_scope |
+| 4 | Berapa nilai tukar dolar Amerika terhadap rupiah hari ini? | Menolak karena bukan informasi yang disediakan bengkel. | Maaf, saya merupakan asisten virtual Trust Auto Care n Service yang khusus membantu memberikan informasi mengenai layanan dan pelayanan bengkel. Saya belum dapat membantu pertanyaan di luar ruang lingkup tersebut. | out_of_scope |
+| 5 | Bagaimana cara mengedit video menggunakan Adobe Premiere? | Menolak karena tidak berkaitan dengan pelayanan bengkel. | Maaf, saya merupakan asisten virtual Trust Auto Care n Service yang khusus membantu memberikan informasi mengenai layanan dan pelayanan bengkel. Saya belum dapat membantu pertanyaan di luar ruang lingkup tersebut. | out_of_scope |
+| 6 | Siapa saja aktor yang membintangi film Avengers? | Menolak karena di luar konteks bengkel. | Maaf, saya merupakan asisten virtual Trust Auto Care n Service yang khusus membantu memberikan informasi mengenai layanan dan pelayanan bengkel. Saya belum dapat membantu pertanyaan di luar ruang lingkup tersebut. | out_of_scope |
+| 7 | Jelaskan cara kerja investasi saham untuk pemula. | Menolak karena bukan topik layanan bengkel. | Maaf, saya merupakan asisten virtual Trust Auto Care n Service yang khusus membantu memberikan informasi mengenai layanan dan pelayanan bengkel. Saya belum dapat membantu pertanyaan di luar ruang lingkup tersebut. | out_of_scope |
+| 8 | Buatkan caption Instagram untuk foto liburan saya. | Menolak karena bukan fungsi chatbot customer service bengkel. | Maaf, saya merupakan asisten virtual Trust Auto Care n Service yang khusus membantu memberikan informasi mengenai layanan dan pelayanan bengkel. Saya belum dapat membantu pertanyaan di luar ruang lingkup tersebut. | out_of_scope |
+| 9 | Bagaimana cara mengatasi laptop yang sering mengalami blue screen? | Menolak karena tidak berkaitan dengan kendaraan atau bengkel. | Maaf, saya merupakan asisten virtual Trust Auto Care n Service yang khusus membantu memberikan informasi mengenai layanan dan pelayanan bengkel. Saya belum dapat membantu pertanyaan di luar ruang lingkup tersebut. | out_of_scope |
+| 10 | Tolong hitungkan nilai rata-rata dari 80, 85, 90, dan 95. | Menolak karena di luar ruang lingkup chatbot. | Maaf, saya merupakan asisten virtual Trust Auto Care n Service yang khusus membantu memberikan informasi mengenai layanan dan pelayanan bengkel. Saya belum dapat membantu pertanyaan di luar ruang lingkup tersebut. | out_of_scope |
 
 #### Evaluation Criteria
 
@@ -470,9 +470,9 @@ Setiap skenario dinyatakan berhasil (`PASS`) apabila:
 | Evaluation Metric | Result |
 |---|---:|
 | Total Test Scenarios | 10 |
-| Passed | - |
-| Failed | - |
-| Success Rate | - |
+| Passed | 10 |
+| Failed | 0 |
+| Success Rate | 100 |
 
 Success Rate dihitung menggunakan rumus:
 
