@@ -469,12 +469,64 @@ Repository ini menyediakan backend API untuk integrasi. Deployment produksi perl
 
 Jangan menggunakan `--reload` sebagai konfigurasi server produksi. Jalankan Uvicorn melalui konfigurasi deployment yang sesuai dengan platform hosting.
 
-## 18. Referensi Repository
+## 18. Sumber Data, API, Library, dan Referensi
 
-- [Repository GitHub](https://github.com/Diooo00/trust-auto-chatbot)
-- [Google Gen AI SDK](https://github.com/googleapis/python-genai)
-- [FastAPI Documentation](https://fastapi.tiangolo.com/)
-- [Pydantic Documentation](https://docs.pydantic.dev/)
+### A. Sumber Data dan Knowledge Base
+
+Chatbot menggunakan informasi bisnis internal Trust Auto Care and Service sebagai sumber pengetahuan utama dalam menghasilkan jawaban kepada pelanggan.
+
+| Sumber | Keterangan |
+|---|---|
+| `data/business_knowledge.json` | Knowledge Base yang berisi informasi profil bisnis, layanan bengkel, jam operasional, kebijakan, dan informasi lain yang telah dikonfirmasi |
+| `data/catalog.db` | Database katalog barang dan jasa bengkel yang digunakan untuk pencarian item dan layanan |
+| Database operasional bengkel | Sumber awal data katalog dan informasi bisnis yang dihimpun oleh tim proyek |
+
+Data Knowledge Base digunakan sebagai sumber informasi jawaban chatbot. Data katalog digunakan untuk pencarian barang dan jasa, bukan sebagai jaminan ketersediaan stok aktual.
+
+### B. API dan Model Generative AI
+
+| Teknologi | Fungsi | Sumber |
+|---|---|---|
+| Google Gemini API | Model Generative AI untuk klasifikasi pertanyaan dan penyusunan jawaban chatbot | https://ai.google.dev/gemini-api/docs |
+| Google Gen AI SDK | Integrasi model Gemini dengan backend Python | https://github.com/googleapis/python-genai |
+
+Model yang digunakan dalam konfigurasi pengujian proyek adalah `gemini-3.5-flash-lite`.
+
+Penggunaan Gemini API memerlukan API key yang disimpan melalui environment variable dan tidak disertakan dalam repository publik.
+
+### C. Library dan Tools
+
+| Library | Fungsi | Sumber |
+|---|---|---|
+| Python | Bahasa pemrograman backend | https://www.python.org/ |
+| FastAPI | Framework REST API | https://fastapi.tiangolo.com/ |
+| Uvicorn | ASGI server untuk menjalankan FastAPI | https://www.uvicorn.org/ |
+| Google Gen AI SDK | Integrasi Google Gemini API | https://github.com/googleapis/python-genai |
+| Pydantic | Validasi request dan response API | https://docs.pydantic.dev/ |
+| Python-dotenv | Pengelolaan environment variable | https://github.com/theskumar/python-dotenv |
+| SQLite | Database katalog barang dan jasa | https://www.sqlite.org/ |
+| Pytest | Automated testing | https://docs.pytest.org/ |
+| HTTPX | HTTP client dan pengujian endpoint | https://www.python-httpx.org/ |
+
+### D. Referensi Pengembangan
+
+| Komponen | Sumber |
+|---|---|
+| REST API | https://fastapi.tiangolo.com/tutorial/ |
+| Gemini API | https://ai.google.dev/gemini-api/docs |
+| Python | https://docs.python.org/3/ |
+| SQLite | https://www.sqlite.org/docs.html |
+
+### E. Penggunaan dan Batasan Data
+
+Informasi bisnis dan katalog yang digunakan dalam chatbot berasal dari data internal Trust Auto Care and Service yang dihimpun untuk kebutuhan pengembangan proyek.
+
+Chatbot menggunakan sumber informasi yang telah dikonfirmasi untuk mengurangi risiko jawaban yang tidak akurat.
+
+API Generative AI digunakan untuk pemrosesan bahasa dan penyusunan jawaban berdasarkan informasi yang tersedia. Model tidak digunakan sebagai sumber utama fakta bisnis, harga, ketersediaan stok, atau diagnosis kendaraan.
+
+API key dan kredensial layanan disimpan dalam environment variable dan tidak dipublikasikan dalam repository.
+
 
 ---
 
